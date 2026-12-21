@@ -2,32 +2,6 @@
 #
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
-# CI for scankit (a driverless-first scanner stack in pure Rust).
-#
-# Layout under test:
-#   - scankit-core             the shared vocabulary. Zero dependencies, gated.
-#   - scankit-escl / -wsd      sans-I/O protocol cores: state machines over value types.
-#   - scankit-http / -discover the two leaves allowed to touch a socket.
-#   - scankit-backend-*        the pumps that own retries, timeouts, and polling,
-#                              plus the scriptable virtual device.
-#   - scankit                  the facade: re-exports, Composite, the one-call API.
-#   - scankit-cli              the `skan` command. A bin never shares a lib's name.
-#   - scankit-driverkit        the `scandev` bring-up tool, publish = false.
-#   - scankit-testkit          dev-only harness, publish = false.
-#   - xtask                    repository policy checks shared by Just and CI.
-#
-# Policy:
-#   - Every third-party action is SHA-pinned (Dependabot bumps them weekly); the comment
-#     records the human-readable version.
-#   - Every job runs the same `just` recipe a developer runs locally, so CI and the dev
-#     box cannot drift. `just ci` runs offline and predicts this pipeline exactly.
-#   - `deps`, `purity`, `placeholder`, `unsafe-boundary`, and `bin-name` are required
-#     gates, not advisory ones. They are what make the architecture in docs/adr/ true
-#     rather than aspirational; hardware-verified interoperability jobs are deliberately
-#     absent from the required set (docs/adr/0011).
-#   - `ci-required` aggregates every CI job.
-#     The `required` status remains the branch-protection context.
-
 name: CI
 
 on:
@@ -121,13 +95,10 @@ jobs:
         run: |
           rustup toolchain install stable --profile minimal --no-self-update
           rustup default stable
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
         with:
           tool: just@1.50.0,nextest@0.9.140
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      # Scanning happens from desktops on all three operating systems, and the virtual
-      # device makes the whole suite hardware-free. All three are first-class here, not
-      # a courtesy (docs/adr/0011).
       - run: just test-ci
 
   ci-required:
