@@ -28,13 +28,9 @@ edition = "2024"
 # Floor imposed by edition 2024.
 rust-version = "1.85"
 license = "MIT OR Apache-2.0"
-authors = ["Yasunobu Sakashita <crates.tank733@slmails.com>"]
+authors = ["Yasunobu Sakashita"]
 repository = "https://github.com/P4suta/scankit"
 homepage = "https://github.com/P4suta/scankit"
-
-# Inter-crate dependencies are declared as each crate's code starts needing them, so
-# `cargo shear` stays meaningful. The intended graph is in ARCHITECTURE.md and is
-# enforced by the ALLOWED matrix in xtask/src/deps.rs.
 
 [workspace.lints.clippy]
 pedantic = { level = "warn", priority = -1 }
@@ -43,12 +39,9 @@ unwrap_used = "warn"
 expect_used = "warn"
 panic = "warn"
 unreachable = "warn"
-# Byte counts, page counts, and buffer sizes come from capability XML and job status
-# documents a scanner sent over the network. Arithmetic on those numbers must state what
-# it does on overflow.
+# SAFETY: Scanner XML and job status reports supply byte counts, page counts and buffer sizes that require explicit overflow handling.
 arithmetic_side_effects = "warn"
-# Index and slice panics are the classic parser vulnerability, and the protocol cores
-# parse XML, SOAP, and datagrams a device authored.
+# SAFETY: Bounds checks prevent malformed XML, SOAP messages and datagrams from panicking the protocol parsers.
 indexing_slicing = "warn"
 missing_errors_doc = "allow"
 
@@ -56,10 +49,8 @@ missing_errors_doc = "allow"
 missing_docs = "warn"
 missing_debug_implementations = "warn"
 unreachable_pub = "warn"
-# There is deliberately no workspace-wide forbid(unsafe_code): the unsafe policy is owned
-# by the `unsafe-boundary` gate in xtask, which confines the token to an allowlisted
-# module set (empty today) and demands a SAFETY comment on every block. This lint closes
-# the remaining hole: an `unsafe fn` body gets no implicit unsafe block.
+# SAFETY: The `unsafe-boundary` gate restricts unsafe code to approved modules and requires a safety comment for each block.
+# SAFETY: This lint also requires explicit unsafe blocks inside unsafe functions.
 unsafe_op_in_unsafe_fn = "deny"
 
 [profile.release]
