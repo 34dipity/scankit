@@ -13,7 +13,7 @@ body:
         this stack, use **Scanner interoperability report** instead — that is a quirk
         report and it needs different information. For a panic, a hang, or an unbounded
         allocation triggered by network input, report it privately through
-        [a security advisory](https://github.com/P4suta/scankit/security/advisories/new)
+        [a security advisory](https://github.com/34dipity/scankit/security/advisories/new)
         rather than here.
 
   - type: textarea

@@ -14,7 +14,7 @@ contact_links:
     url: https://github.com/alexpevzner/sane-airscan
     about: The behavior oracle for device quirks (docs/adr/0012). Check its device list first.
   - name: Security vulnerability
-    url: https://github.com/P4suta/scankit/security/advisories/new
+    url: https://github.com/34dipity/scankit/security/advisories/new
     about: >-
       Report privately instead of opening an issue. A panic, a hang, or an unbounded
       allocation on any network input belongs here.
