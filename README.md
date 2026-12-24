@@ -5,7 +5,7 @@ An early stage Rust workspace for eSCL and Web Services on Devices (WSD) scanner
 ## Installation
 
 ```sh
-git clone https://github.com/P4suta/scankit.git
+git clone https://github.com/34dipity/scankit.git
 cd scankit
 mise install
 ```
@@ -22,7 +22,7 @@ just --list
 
 ## Contact
 
-Report bugs and request features in [GitHub Issues](https://github.com/P4suta/scankit/issues).
+Report bugs and request features in [GitHub Issues](https://github.com/34dipity/scankit/issues).
 For general questions, private inquiries, or questions about more than one project, email [hi@yasunobu.dev](mailto:hi@yasunobu.dev).
 Follow the [security policy](SECURITY.md) to report a vulnerability.
 

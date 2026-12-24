@@ -1,19 +1,19 @@
 # Default owner for everything.
-* @P4suta
+* @34dipity
 
 # Architecture-affecting files require extra scrutiny.
-/Cargo.toml @P4suta
-/Cargo.lock @P4suta
-/rust-toolchain.toml @P4suta
-/.github/ @P4suta
+/Cargo.toml @34dipity
+/Cargo.lock @34dipity
+/rust-toolchain.toml @34dipity
+/.github/ @34dipity
 
 # The frozen decisions. A change here changes what the library is allowed to be.
-/docs/adr/ @P4suta
-/ARCHITECTURE.md @P4suta
+/docs/adr/ @34dipity
+/ARCHITECTURE.md @34dipity
 
 # The shared vocabulary. Every crate in the stack speaks these types, so a change here
 # is a change to all of them.
-/crates/scankit-core/ @P4suta
+/crates/scankit-core/ @34dipity
 
 # The gates that keep the graph frozen, the cores sans-I/O, and unsafe out.
-/xtask/ @P4suta
+/xtask/ @34dipity
